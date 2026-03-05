@@ -3,7 +3,6 @@ import random
 import string
 from curl import URL
 from faker import Faker
-import re
 import uuid
 
 
@@ -53,3 +52,10 @@ class GenerateRandom:
             login_pass.append(password)
 
         return login_pass
+    
+    #Генерирует случайную строку, похожую на хеш"
+    @staticmethod
+    def generate_invalid_hash(length=24):
+        
+        chars = string.ascii_lowercase + string.digits
+        return ''.join(random.choice(chars) for _ in range(length))

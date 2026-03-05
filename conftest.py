@@ -1,13 +1,11 @@
 import pytest
-import requests
-import faker
+import random
 from helper import GenerateRandom
 from api_methods.add_user_method import AddUser
 from api_methods.login_user_method import LoginUser
-from api_methods.add_order_method import AddOrder
 from api_methods.delete_user_method import DeleteUser
+from api_methods.get_ingredient_method import GetIngredient
 from helper import GenerateRandom
-from curl import URL
 
 
 '''фикстура регистрации и авторизации пользователя'''
@@ -35,3 +33,19 @@ def user_for_create():
     DeleteUser.delete_user(response_json["accessToken"])
 
 
+'''Фикстура для заказов'''
+@pytest.fixture
+def order_for_create():
+
+    ingredients_response = GetIngredient.get_ingredient()
+    ingredients_data = ingredients_response.json()
+    
+    # Берём ID двух случайных ингредиентов
+    all_ingredients = ingredients_data["data"]
+    selected_ingredients = random.sample(all_ingredients, 3)
+    
+    ingredient_ids = []
+    for ing in selected_ingredients:
+        ingredient_ids.append(ing["_id"])
+    
+    yield ingredient_ids

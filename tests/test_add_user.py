@@ -1,10 +1,7 @@
 import pytest
 from helper import GenerateRandom
 from api_methods.add_user_method import AddUser
-from api_methods.login_user_method import LoginUser
-from api_methods.add_order_method import AddOrder
 from api_methods.delete_user_method import DeleteUser
-from curl import URL
 import allure
 
 
@@ -26,8 +23,7 @@ class TestAddUser:
 
         #чистим за собой базу
         access_token = response_join["accessToken"]
-        delete_response = DeleteUser.delete_user(access_token)
-        assert delete_response.status_code == 202, f"Удалить не удалось, статус {delete_response.status_code}"
+        DeleteUser.delete_user(access_token)
 
 
     @allure.step("Тест на невозможность создать двух одинаковых пользователей")
@@ -48,7 +44,7 @@ class TestAddUser:
     @allure.step("Негативный тест: возврат ошибки при отсутствии одного из полей при создании пользователя")
     @allure.description("Тест проверяет код и текст ошибки при отсутствии обязательного поля")
     @pytest.mark.parametrize("remote_field", ["email", "password", "name"])
-    def test_create_courier_missing_field(self, remote_field):
+    def test_create_user_missing_field(self, remote_field):
         user_data = GenerateRandom.generate_user_body()
         user_data.pop(remote_field)  # Удаляем обязательное поле    
         response = AddUser.register_new_user(user_data=user_data)

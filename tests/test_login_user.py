@@ -1,11 +1,7 @@
 import pytest
-from helper import GenerateRandom
-from api_methods.add_user_method import AddUser
 from api_methods.login_user_method import LoginUser
-from api_methods.add_order_method import AddOrder
-from api_methods.delete_user_method import DeleteUser
-from curl import URL
 import allure
+
 
 class TestLoginUser:
     
