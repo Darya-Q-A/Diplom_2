@@ -10,7 +10,7 @@ from helper import GenerateRandom
 from curl import URL
 
 
-'''фикстура регистрации пользователя'''
+'''фикстура регистрации и авторизации пользователя'''
 @pytest.fixture
 def user_for_create():
     
@@ -33,3 +33,5 @@ def user_for_create():
 
     # Удаляем пользователя после теста
     DeleteUser.delete_user(response_json["accessToken"])
+
+
