@@ -48,4 +48,18 @@ def order_for_create():
     for ing in selected_ingredients:
         ingredient_ids.append(ing["_id"])
     
-    yield ingredient_ids
+    return ingredient_ids
+
+'''Фикстура для удаления пользователя'''
+@pytest.fixture
+def delete_user_after_test():
+    tokens = []
+    
+    def _add_token(access_token):
+        tokens.append(access_token)
+        return access_token
+    
+    yield _add_token
+
+    for token in tokens:
+        DeleteUser.delete_user(token) 

@@ -1,7 +1,6 @@
 import pytest
 from helper import GenerateRandom
 from api_methods.add_user_method import AddUser
-from api_methods.delete_user_method import DeleteUser
 import allure
 
 
@@ -10,9 +9,9 @@ MISSING_DATA_MSG = "Email, password and name are required fields"
 
 class TestAddUser:
 
-    @allure.step("Тест на создание/регистрацию пользователя")
+    @allure.title("Тест на создание/регистрацию пользователя")
     @allure.description("Тест проверяет возможность создания пользователя")
-    def test_add_user(self):
+    def test_add_user(self, delete_user_after_test):
         user_data = GenerateRandom.generate_user_body()
         response = AddUser.register_new_user(user_data=user_data)
         response_join = response.json()
@@ -22,11 +21,10 @@ class TestAddUser:
         assert "accessToken" in response.json()
 
         #чистим за собой базу
-        access_token = response_join["accessToken"]
-        DeleteUser.delete_user(access_token)
+        delete_user_after_test(response_join["accessToken"])
 
 
-    @allure.step("Тест на невозможность создать двух одинаковых пользователей")
+    @allure.title("Тест на невозможность создать двух одинаковых пользователей")
     @allure.description("Тест проверяет код и текст ошибки при попытке создать дубля пользователя")
     def test_cannot_add_user(self, user_for_create):
         duplicate_data = {
@@ -41,7 +39,7 @@ class TestAddUser:
         assert second_response.status_code == 403, f"Ожидался код 403, но получен {second_response.status_code}"
         assert second_response.json()["message"] == DUPLICATE_LOGIN_MSG, f"Ожидался ответ {DUPLICATE_LOGIN_MSG}, но получен {second_response.json()}"
 
-    @allure.step("Негативный тест: возврат ошибки при отсутствии одного из полей при создании пользователя")
+    @allure.title("Негативный тест: возврат ошибки при отсутствии одного из полей при создании пользователя")
     @allure.description("Тест проверяет код и текст ошибки при отсутствии обязательного поля")
     @pytest.mark.parametrize("remote_field", ["email", "password", "name"])
     def test_create_user_missing_field(self, remote_field):

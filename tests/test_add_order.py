@@ -6,7 +6,7 @@ import allure
 
 class TestAddOrder:
     
-    @allure.step("Тест на возможность сделать заказ авторизованному пользователю")
+    @allure.title("Тест на возможность сделать заказ авторизованному пользователю")
     @allure.description("Тест проверяет код и ответ")
     
     def test_add_order_authorized_user(self, user_for_create, order_for_create):
@@ -22,7 +22,7 @@ class TestAddOrder:
         assert order_json["success"] == True
         assert order_json["order"]["number"] > 0
 
-    @allure.step("Тест на получение ошибки при попытке сделать заказ НЕавторизованному пользователю")
+    @allure.title("Тест на получение ошибки при попытке сделать заказ НЕавторизованному пользователю")
     @allure.description("По документации для оформления заказа необходима авторизация, поэтому ожидаем код 401")
     
     def test_add_order_unauthorized_user(self, order_for_create):
@@ -35,7 +35,7 @@ class TestAddOrder:
         assert order_response.status_code == 401, f"Ожидался код 401, но получен {order_response.status_code}"
         assert order_json["success"] == False
     
-    @allure.step("Тест на возможность сделать заказ с ингредиентами")
+    @allure.title("Тест на возможность сделать заказ с ингредиентами")
     @allure.description("Тест проверяет код и ответ")
     
     def test_add_order_with_ingredients(self, user_for_create, order_for_create):
@@ -52,7 +52,7 @@ class TestAddOrder:
         assert "name" in order_json, f"Ожидалось имя бургера"
         assert order_json["order"]["number"] > 0
 
-    @allure.step("Тест на получение ошибки при попытке сделать заказ БЕЗ ингредиентов")
+    @allure.title("Тест на получение ошибки при попытке сделать заказ БЕЗ ингредиентов")
     @allure.description("По документации для оформления нужны ингредиенты, поэтому ожидаем код 400")
     
     def test_add_order_no_ingredients(self, user_for_create):
@@ -69,7 +69,7 @@ class TestAddOrder:
         assert order_json["message"] == "Ingredient ids must be provided", f"Ожидалось сообщение об ошибке"
 
 
-    @allure.step("Тест на получение ошибки при попытке сделать заказ с неверным хэшем ингредиентов")
+    @allure.title("Тест на получение ошибки при попытке сделать заказ с неверным хэшем ингредиентов")
     @allure.description("По документации для оформления нужны ингредиенты с правильным хэшем, поэтому ожидаем код 500")
     
     def test_add_order_invalid_hash_ingrediens(self, user_for_create):

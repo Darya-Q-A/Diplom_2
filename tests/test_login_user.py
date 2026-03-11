@@ -5,7 +5,7 @@ import allure
 
 class TestLoginUser:
     
-    @allure.step("Тест на успешную авторизацию пользователя")
+    @allure.title("Тест на успешную авторизацию пользователя")
     @allure.description("Тест проверяет код и ответ")
     
     def test_login_user(self, user_for_create):
@@ -21,7 +21,7 @@ class TestLoginUser:
         assert response.json()["success"] == True
         assert "accessToken" in response.json()
 
-    @allure.step("Тест на получение ошибки при попытке авторизации с неверным email/password")
+    @allure.title("Тест на получение ошибки при попытке авторизации с неверным email/password")
     @allure.description("Тест проверяет код и ответ")
     @pytest.mark.parametrize("invalid_field", ["email", "password"])
     def test_login_user_with_invalid_field(self, invalid_field, user_for_create):
